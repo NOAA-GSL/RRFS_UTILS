@@ -144,6 +144,12 @@ contains
         nz = i_nz_in
       endif
 
+! Check that nz is large enough to prevent downstream issues
+      if (nz < 3) then
+        write(6,*) 'ERROR: i_nz_in and nVertLevels must both be at least 3'
+        call MPI_ABORT(mpi_comm_world,1,ierror)
+      endif
+
 ! Determine dimensions of background arrays on each processor
       allocate(counts_send_1d(npe))
       allocate(counts_send_2d(npe))
